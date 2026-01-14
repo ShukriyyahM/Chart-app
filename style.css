@@ -1,0 +1,98 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Bai Jamjuree", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: hsl(36, 33%, 90%);
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+  width: 100%;
+  height: 90vh;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px hsla(0, 0%, 0%, 0.15);
+  background-color: hsl(0, 0%, 100%);
+}
+.chat-header {
+  background-color: hsl(174, 95%, 25%);
+  color: hsl(0, 0%, 100%);
+  text-align: center;
+  padding: 15px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.content {
+  flex: 1;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-image: url(bg.jpg);
+  background-size: cover;
+  background-position: center;
+  overflow-y: auto;
+}
+article {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 15px;
+  font-size: 14px;
+  position: relative;
+  word-wrap: break-word;
+}
+.sender {
+  align-self: flex-end;
+  background-color: hsl(88, 58%, 85%);
+  border-bottom-right-radius: 0;
+}
+.receiver {
+  align-self: flex-start;
+  background-color: hsl(0, 12%, 97%);
+  border-bottom-left-radius: 0;
+}
+.name {
+  font-weight: bold;
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: hsl(174, 95%, 25%);
+}
+.time {
+  font-size: 10px;
+  color: hsl(0, 0%, 40%);
+  text-align: right;
+  margin-top: 5px;
+}
+.chat-footer {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  background-color: hsl(0, 0%, 94%);
+}
+.chat-footer input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid hsl(0, 0%, 80%);
+  outline: none;
+}
+.chat-footer button {
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: none;
+  background-color: hsl(174, 95%, 25%);
+  color: hsl(0, 0%, 100%);
+  cursor: pointer;
+}
+.chat-footer button:hover {
+  background-color: hsl(174, 95%, 30%);
+}
