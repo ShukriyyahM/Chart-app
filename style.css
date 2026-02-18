@@ -15,34 +15,33 @@ body {
 .container {
   display: flex;
   flex-direction: column;
-  max-width: 400px;
   width: 100%;
-  height: 90vh;
-  border-radius: 15px;
+  height: 100vh;
   overflow: hidden;
-  box-shadow: 0 4px 10px hsla(0, 0%, 0%, 0.15);
-  background-color: hsl(0, 0%, 100%);
 }
 .chat-header {
   background-color: hsl(174, 95%, 25%);
   color: hsl(0, 0%, 100%);
   text-align: center;
   padding: 15px;
-  font-weight: bold;
-  text-transform: uppercase;
 }
 .content {
+  background-color: white;
   flex: 1;
-  padding: 15px;
+  padding: 10px 15px;
+  overflow-y: auto;
+  background-image: url(./bg.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 80dvh;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  background-image: url(bg.jpg);
-  background-size: cover;
-  background-position: center;
-  overflow-y: auto;
+  scroll-behavior: smooth;
 }
-article {
+
+.message {
   max-width: 70%;
   padding: 10px 14px;
   border-radius: 15px;
@@ -52,14 +51,37 @@ article {
 }
 .sender {
   align-self: flex-end;
-  background-color: hsl(88, 58%, 85%);
-  border-bottom-right-radius: 0;
+  background-color: hsl(0, 0%, 97%);
+  border-bottom-right-radius: 4px;
+  text-align: right;
 }
+.sender::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-left: 8px solid #dcf8c6;
+  border-top: 8px solid transparent;
+}
+
 .receiver {
   align-self: flex-start;
   background-color: hsl(0, 12%, 97%);
-  border-bottom-left-radius: 0;
+  border-bottom-left-radius: 4px;
 }
+.receiver::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-right: 8px solid #f1f1f1;
+  border-top: 8px solid transparent;
+}
+
 .name {
   font-weight: bold;
   font-size: 12px;
@@ -69,21 +91,28 @@ article {
 .time {
   font-size: 10px;
   color: hsl(0, 0%, 40%);
-  text-align: right;
   margin-top: 5px;
 }
+.receiver .time {
+  text-align: left;
+}
+
+.sender .time {
+  text-align: right;
+}
+
 .chat-footer {
   display: flex;
-  gap: 8px;
-  padding: 10px;
+  gap: 10px;
+  padding: 20px;
+  border-top: 1px solid #ddd;
   background-color: hsl(0, 0%, 94%);
 }
 .chat-footer input {
   flex: 1;
-  padding: 10px;
+  padding: 10px 15px;
   border-radius: 20px;
   border: 1px solid hsl(0, 0%, 80%);
-  outline: none;
 }
 .chat-footer button {
   padding: 10px 15px;
@@ -95,4 +124,15 @@ article {
 }
 .chat-footer button:hover {
   background-color: hsl(174, 95%, 30%);
+}
+@media (min-width: 600px) {
+  .container {
+    width: 500px;
+    height: auto;
+    border-radius: 20px;
+  }
+  .content {
+    min-height: 500px;
+    max-height: 500px;
+  }
 }
